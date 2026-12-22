@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "simple eulerian graph",
+      "id": "graph",
+      "lean_fragment": "(G : SimpleGraph V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "eulerian graph",
+      "id": "eulerian",
+      "lean_fragment": "G.Connected → (∀ v, Even (G.degree v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cycles",
+      "id": "cycles",
+      "lean_fragment": "w.IsCycle ∧ w.edgeSet = E",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "decomposed",
+      "id": "partition",
+      "lean_fragment": "Pairwise (fun i j => Disjoint (E i) (E j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "decomposed",
+      "id": "all",
+      "lean_fragment": "(⋃ i, E i) = G.edgeSet",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at most $ \\frac{1}{2}(n-1) $ cycles",
+      "id": "bound",
+      "lean_fragment": "2 * m + 1 ≤ Fintype.card V",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-efbd77405d9f9ca69b4d7a97416777ac7804b4f7",
+  "reading": {
+    "en": {
+      "contribution": "Kim’s linear bound leaves the precise number of cycles unresolved. Odd complete graphs show why the proposed constant matters.",
+      "credit": "The Garden post by fhavet attributes the conjecture to G. Hajós and cites Lovász. Fuchs, Gellert and Heinrich credit Dean with the equivalence to the earlier bound. The connected graph convention follows @ishaanzee. Here the cycles are indexed by a finite type.",
+      "motivation": "How many simple cycles suffice if each edge must be used exactly once?",
+      "statement": "Can the edges of every finite connected simple graph on $n$ vertices, all of whose degrees are even, be partitioned into at most $\\lfloor(n-1)/2\\rfloor$ simple cycles?",
+      "title": "Hajós’ sharp bound for cycle decompositions of Eulerian graphs"
+    },
+    "zh": {
+      "contribution": "Kim 证明了圈数的线性上界，精确上界仍待确定。奇数阶完全图说明了为什么上界中的常数很重要。",
+      "credit": "fhavet 发布的原帖将猜想归于 G. Hajós，并引用了 Lovász 的文章。Fuchs、Gellert 和 Heinrich 指出 Dean 证明了这个表述与早期版本等价。连通图的约定沿用 @ishaanzee 的题面，这里用有限指标集表示各个圈。",
+      "motivation": "若要求每条边恰好用一次，多少个简单圈就够了？",
+      "statement": "任给一个有 $n$ 个顶点且各顶点度数均为偶数的有限连通简单图，能否把它的边划分成至多 $\\lfloor(n-1)/2\\rfloor$ 个简单圈？",
+      "title": "Hajós 关于欧拉图圈分解的精确上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-162535-D47F-HajosBoundForCycleDecompositionsOfEulerianGraphs",
+  "review_scope": {
+    "boundary_cases": "Connectedness excludes the empty graph. A single vertex and an empty cycle family are allowed. There is no bound on maximum degree.",
+    "correspondence": {
+      "conclusion": "A family of m simple cycles partitions all edges with twice m plus one at most the order.",
+      "correspondence": "The union covers exactly the graph edges and disjointness prevents reuse. Since the vertex count is positive, the integer inequality on twice the family size plus one encodes the floor exactly.",
+      "definitions": "CycleEdges uses the unordered edge set of a simple closed walk satisfying Walk.IsCycle. The finite index type counts cycles.",
+      "hypotheses": "Every edge must occur in exactly one cycle. Different cycles may meet at vertices. Both odd and even lengths are allowed. A graph with one vertex admits the empty partition.",
+      "reviewer": "site-review-3GIbP24mdvvXJqH2tFU_JfHdJhGTHroX95McfGWSJis",
+      "scope": "With all degrees even, the connected version suffices. For a disconnected nonempty graph one can sum the component bounds. The requirement allows cycles of either parity and forbids single-edge pieces.",
+      "source_statement": "Can the edges of every finite connected simple graph on $n$ vertices, all of whose degrees are even, be partitioned into at most $\\lfloor(n-1)/2\\rfloor$ simple cycles?"
+    },
+    "dependencies": "Mathlib SimpleGraph, Walk.IsCycle, edgeSet and the local CycleEdges predicate. The upper bound also uses Connected and degree.",
+    "domains": "Finite connected simple undirected graphs with even degree at every vertex.",
+    "nonvacuity": "A triangle has three vertices and is one cycle. A five-cycle may use one cycle even though two are allowed.",
+    "preparer": "site-publication-efbd77405d9f9ca69b4d7a97416777ac7804b4f7",
+    "reviewer": "site-review-3GIbP24mdvvXJqH2tFU_JfHdJhGTHroX95McfGWSJis",
+    "source_sha256": "86c434232ec1fa28d51106fda8d524d649606edcbdc049daa56c2f8368c1c3c5",
+    "target_digest": "d7bb757010f9ce4bfa90d38581327ecac7e83425fa616c25cc524c7281d10488"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "G. Hajós"
+    ],
+    "locator": "Open Problem Garden 46584, Conjecture",
+    "path": "README.md",
+    "prior_credit": "The Garden post by fhavet attributes the conjecture to G. Hajós and cites Lovász. Fuchs, Gellert and Heinrich credit Dean with the equivalence to the earlier bound. The connected graph convention follows @ishaanzee. Here the cycles are indexed by a finite type.",
+    "revision": "efbd77405d9f9ca69b4d7a97416777ac7804b4f7",
+    "sha256": "86c434232ec1fa28d51106fda8d524d649606edcbdc049daa56c2f8368c1c3c5"
+  },
+  "source_digest": "86c434232ec1fa28d51106fda8d524d649606edcbdc049daa56c2f8368c1c3c5",
+  "sources": {
+    "README.md": {
+      "sha256": "86c434232ec1fa28d51106fda8d524d649606edcbdc049daa56c2f8368c1c3c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Paths\nimport Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\n\ndef CycleEdges {V : Type} (G : SimpleGraph V) (E : Set (Sym2 V)) : Prop :=\n  ∃ (v : V) (w : G.Walk v v), w.IsCycle ∧ w.edgeSet = E\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.Connected → (∀ v, Even (G.degree v)) →\n    ∃ (m : ℕ) (E : Fin m → Set (Sym2 V)),\n      (∀ i, CycleEdges G (E i)) ∧ Pairwise (fun i j => Disjoint (E i) (E j)) ∧\n      (⋃ i, E i) = G.edgeSet ∧ 2 * m + 1 ≤ Fintype.card V\n",
+    "state": "preparing",
+    "target_digest": "d7bb757010f9ce4bfa90d38581327ecac7e83425fa616c25cc524c7281d10488"
+  },
+  "target_id": "proposition"
+}

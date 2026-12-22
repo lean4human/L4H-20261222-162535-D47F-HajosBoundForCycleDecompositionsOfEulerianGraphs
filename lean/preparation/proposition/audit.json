@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A one-vertex graph is a valid simple graph and has no edge. Empty vertex types are excluded later by connectedness.",
+      "clause": "graph",
+      "conclusion": "The output cycle family is formed within the same graph and vertex set, with no extension or vertex duplication allowed.",
+      "definitions": "SimpleGraph models symmetric irreflexive adjacency and its edge set uses unordered pairs, agreeing with undirected simple graphs.",
+      "dependencies": "The verified imports from Mathlib provide SimpleGraph, finite degree, and connectedness; both standalone targets elaborated in Lean 4.35.0.",
+      "hypotheses": "The decidable adjacency instance supplies computability of the finite degree without excluding any finite simple graph in classical mathematics.",
+      "nonvacuity": "Triangles and odd complete graphs furnish finite connected even-degree input graphs, so the quantifiers have actual instances.",
+      "quantifiers": "The vertex type is universally quantified with a finite enumeration, and the simple graph is an arbitrary graph on that type.",
+      "scope_and_credit": "The exact Garden post attributes the cycle conjecture to Hajos and cites Lovasz 1968. Fuchs, Gellert and Heinrich, arXiv:1705.07066v2, page one, give the equivalence with the earlier integer bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton is connected with degree zero, and its empty family satisfies the bound. A two-vertex connected simple graph has odd degrees and is excluded.",
+      "clause": "eulerian",
+      "conclusion": "Summing the component bounds gives at most half the difference between the total order and the number of components, hence also the requested global bound.",
+      "definitions": "For finite undirected graphs, connectedness and even degrees give the standard Eulerian convention; the empty-edge singleton is included.",
+      "dependencies": "SimpleGraph.Connected and SimpleGraph.degree in the imported Mathlib modules express the graph-theoretic conditions directly.",
+      "hypotheses": "Connectedness is the correct nonempty convention. A disconnected nonempty even-degree graph is handled by applying the connected result separately to its components.",
+      "nonvacuity": "A cycle of length three is connected and all its degrees are two, so the hypotheses are realized and require an actual cycle.",
+      "quantifiers": "Every vertex of the arbitrary finite connected graph must have even degree, not merely the vertices on a proposed cycle.",
+      "scope_and_credit": "The exact Garden post attributes the cycle conjecture to Hajos and cites Lovasz 1968. Fuchs, Gellert and Heinrich, arXiv:1705.07066v2, page one, give the equivalence with the earlier integer bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty walk and walks consisting of one edge traversed back are excluded; a triangle qualifies as a three-edge simple cycle.",
+      "clause": "cycles",
+      "conclusion": "CycleEdges equates the selected edge set with the exact edge set of one simple cycle, as required by the source discussion.",
+      "definitions": "Walk.IsCycle enforces a nontrivial simple closed walk; its drop-last support is nodup and its edge set is the set of visited unordered edges.",
+      "dependencies": "Mathlib Walk.IsCycle, Walk.edgeSet, and IsCycle.nodup_dropLast_support are the relevant definitions and verified supporting API.",
+      "hypotheses": "The walk belongs to the given graph, so no edge outside that graph is permitted. The definition does not impose an even length restriction.",
+      "nonvacuity": "A three-cycle returns to its initial vertex without repeating internal vertices and witnesses a legal index value.",
+      "quantifiers": "For each index the local predicate supplies a starting vertex and a closed walk returning to that same vertex.",
+      "scope_and_credit": "The exact Garden post attributes the cycle conjecture to Hajos and cites Lovasz 1968. Fuchs, Gellert and Heinrich, arXiv:1705.07066v2, page one, give the equivalence with the earlier integer bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty index set satisfies pairwise disjointness. For a singleton family the condition is also automatic.",
+      "clause": "partition",
+      "conclusion": "Combined with the union equality, the disjointness clause makes every edge occur in exactly one output cycle.",
+      "definitions": "Disjointness of sets of unordered edges means an edge cannot belong to two selected cycles, the defining property of a decomposition.",
+      "dependencies": "Lean Pairwise, Disjoint, Set and the finite index type supply this property independently of any assumed decomposition theorem.",
+      "hypotheses": "No vertex-disjointness is imposed. Cycles meeting at one vertex may coexist if their edge sets are disjoint.",
+      "nonvacuity": "Two triangles meeting at a single vertex give a valid edge-disjoint pair and demonstrate that the formulation permits vertex overlap.",
+      "quantifiers": "Pairwise disjointness quantifies over any two distinct indices of the finite output family, irrespective of shared vertices.",
+      "scope_and_credit": "The exact Garden post attributes the cycle conjecture to Hajos and cites Lovasz 1968. Fuchs, Gellert and Heinrich, arXiv:1705.07066v2, page one, give the equivalence with the earlier integer bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty union is empty; it covers a singleton graph with no edges. It cannot cover a triangle with three edges.",
+      "clause": "all",
+      "conclusion": "The union equality supplies exhaustiveness, complementing pairwise disjointness to establish a partition of exactly the graph edges.",
+      "definitions": "SimpleGraph.edgeSet is the set of all graph edges. The indexed union uses union membership with existence of a cycle index.",
+      "dependencies": "The set union and Mathlib Walk.edgeSet definitions are sufficient. No external graph decomposition axiom is used in the target.",
+      "hypotheses": "Every member of a selected cycle is already an edge of the original graph because the walk is in that graph.",
+      "nonvacuity": "A triangle taken as one cycle has the same edge set as the graph, making the conclusion concrete on a nonempty graph.",
+      "quantifiers": "The indexed union includes every cycle in the witness and the equality is an equality of the entire unordered edge sets.",
+      "scope_and_credit": "The exact Garden post attributes the cycle conjecture to Hajos and cites Lovasz 1968. Fuchs, Gellert and Heinrich, arXiv:1705.07066v2, page one, give the equivalence with the earlier integer bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For order one the inequality forces zero cycles; for order three it permits one; for order five it permits two, matching the original arithmetic.",
+      "clause": "bound",
+      "conclusion": "The inequality encodes the exact conjectured constant. A linear upper bound with unspecified constant would not prove this proposition.",
+      "definitions": "The target natural inequality states twice the number of cycles plus one is at most the order, equivalent to the stated floor bound for positive order.",
+      "dependencies": "Finite cardinality and elementary natural arithmetic encode the source bound; Kim arXiv:2610.07840v2 supplies only a linear bound with unspecified constant.",
+      "hypotheses": "Connectedness provides a nonempty vertex type, ensuring the floor interpretation for positive order. No a priori bound on maximum degree is added.",
+      "nonvacuity": "A triangle uses one cycle, and the five-vertex complete graph can be decomposed into two five-cycles. These test the first tight cases.",
+      "quantifiers": "The number of cycles is a natural number existentially quantified together with an indexed family, and the order is the finite cardinality of the vertex type.",
+      "scope_and_credit": "The exact Garden post attributes the cycle conjecture to Hajos and cites Lovasz 1968. Fuchs, Gellert and Heinrich, arXiv:1705.07066v2, page one, give the equivalence with the earlier integer bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9059e21e1b9f6597cc1f00623d947109e5ebeec498882e67dc01e5790ffc578e",
+  "repository": "lean4human/L4H-20261222-162535-D47F-HajosBoundForCycleDecompositionsOfEulerianGraphs",
+  "reviewer_operation": "site-review-3GIbP24mdvvXJqH2tFU_JfHdJhGTHroX95McfGWSJis",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses together specify the complete class of finite simple Eulerian graphs, the meaning of each cycle, pairwise disjointness and exhaustive coverage, and the exact numerical bound. Connectedness gives the standard Eulerian convention and implies the result for nonempty disconnected even-degree graphs by summing their component bounds.",
+  "source_digest": "86c434232ec1fa28d51106fda8d524d649606edcbdc049daa56c2f8368c1c3c5",
+  "target_id": "proposition"
+}
