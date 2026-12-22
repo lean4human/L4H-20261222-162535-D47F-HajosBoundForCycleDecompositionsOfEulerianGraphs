@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d7bb757010f9ce4bfa90d38581327ecac7e83425fa616c25cc524c7281d10488",
-      "source": {
-        "revision": "efbd77405d9f9ca69b4d7a97416777ac7804b4f7",
-        "path": "README.md",
-        "sha256": "86c434232ec1fa28d51106fda8d524d649606edcbdc049daa56c2f8368c1c3c5",
-        "authors": [
-          "G. Hajós"
-        ],
-        "locator": "Open Problem Garden 46584, Conjecture",
-        "prior_credit": "The Garden post by fhavet attributes the conjecture to G. Hajós and cites Lovász. Fuchs, Gellert and Heinrich credit Dean with the equivalence to the earlier bound. The connected graph convention follows @ishaanzee. Here the cycles are indexed by a finite type."
-      },
       "reading": {
         "en": {
           "statement": "Can the edges of every finite connected simple graph on $n$ vertices, all of whose degrees are even, be partitioned into at most $\\lfloor(n-1)/2\\rfloor$ simple cycles?",
@@ -35,7 +23,43 @@
           "title": "Hajós 关于欧拉图圈分解的精确上界猜想",
           "value": "Kim 证明了圈数的线性上界，精确上界仍待确定。奇数阶完全图说明了为什么上界中的常数很重要。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Connectedness excludes the empty graph. A single vertex and an empty cycle family are allowed. There is no bound on maximum degree.",
+        "correspondence": {
+          "conclusion": "A family of m simple cycles partitions all edges with twice m plus one at most the order.",
+          "correspondence": "The union covers exactly the graph edges and disjointness prevents reuse. Since the vertex count is positive, the integer inequality on twice the family size plus one encodes the floor exactly.",
+          "definitions": "CycleEdges uses the unordered edge set of a simple closed walk satisfying Walk.IsCycle. The finite index type counts cycles.",
+          "hypotheses": "Every edge must occur in exactly one cycle. Different cycles may meet at vertices. Both odd and even lengths are allowed. A graph with one vertex admits the empty partition.",
+          "reviewer": "site-review-3GIbP24mdvvXJqH2tFU_JfHdJhGTHroX95McfGWSJis",
+          "scope": "With all degrees even, the connected version suffices. For a disconnected nonempty graph one can sum the component bounds. The requirement allows cycles of either parity and forbids single-edge pieces.",
+          "source_statement": "Can the edges of every finite connected simple graph on $n$ vertices, all of whose degrees are even, be partitioned into at most $\\lfloor(n-1)/2\\rfloor$ simple cycles?"
+        },
+        "dependencies": "Mathlib SimpleGraph, Walk.IsCycle, edgeSet and the local CycleEdges predicate. The upper bound also uses Connected and degree.",
+        "domains": "Finite connected simple undirected graphs with even degree at every vertex.",
+        "evidence": {
+          "audit_sha256": "15ceadadf4cdbdd55213b37f124aff0384ba281a05a529409a05a3d9ab6af7f1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9059e21e1b9f6597cc1f00623d947109e5ebeec498882e67dc01e5790ffc578e"
+        },
+        "nonvacuity": "A triangle has three vertices and is one cycle. A five-cycle may use one cycle even though two are allowed.",
+        "preparer": "site-publication-efbd77405d9f9ca69b4d7a97416777ac7804b4f7",
+        "reviewer": "site-review-3GIbP24mdvvXJqH2tFU_JfHdJhGTHroX95McfGWSJis",
+        "source_sha256": "86c434232ec1fa28d51106fda8d524d649606edcbdc049daa56c2f8368c1c3c5",
+        "target_digest": "d7bb757010f9ce4bfa90d38581327ecac7e83425fa616c25cc524c7281d10488"
+      },
+      "source": {
+        "authors": [
+          "G. Hajós"
+        ],
+        "locator": "Open Problem Garden 46584, Conjecture",
+        "path": "README.md",
+        "prior_credit": "The Garden post by fhavet attributes the conjecture to G. Hajós and cites Lovász. Fuchs, Gellert and Heinrich credit Dean with the equivalence to the earlier bound. The connected graph convention follows @ishaanzee. Here the cycles are indexed by a finite type.",
+        "revision": "efbd77405d9f9ca69b4d7a97416777ac7804b4f7",
+        "sha256": "86c434232ec1fa28d51106fda8d524d649606edcbdc049daa56c2f8368c1c3c5"
+      },
+      "state": "ready",
+      "target_digest": "d7bb757010f9ce4bfa90d38581327ecac7e83425fa616c25cc524c7281d10488"
     }
   }
 }
