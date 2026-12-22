@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-162535-D47F-HajosBoundForCycleDecompositionsOfEulerianGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d7bb757010f9ce4bfa90d38581327ecac7e83425fa616c25cc524c7281d10488",
+      "source": {
+        "revision": "efbd77405d9f9ca69b4d7a97416777ac7804b4f7",
+        "path": "README.md",
+        "sha256": "86c434232ec1fa28d51106fda8d524d649606edcbdc049daa56c2f8368c1c3c5",
+        "authors": [
+          "G. Hajós"
+        ],
+        "locator": "Open Problem Garden 46584, Conjecture",
+        "prior_credit": "The Garden post by fhavet attributes the conjecture to G. Hajós and cites Lovász. Fuchs, Gellert and Heinrich credit Dean with the equivalence to the earlier bound. The connected graph convention follows @ishaanzee. Here the cycles are indexed by a finite type."
+      },
+      "reading": {
+        "en": {
+          "statement": "Can the edges of every finite connected simple graph on $n$ vertices, all of whose degrees are even, be partitioned into at most $\\lfloor(n-1)/2\\rfloor$ simple cycles?",
+          "title": "Hajós’ sharp bound for cycle decompositions of Eulerian graphs",
+          "value": "Kim’s linear bound leaves the precise number of cycles unresolved. Odd complete graphs show why the proposed constant matters."
+        },
+        "zh": {
+          "statement": "任给一个有 $n$ 个顶点且各顶点度数均为偶数的有限连通简单图，能否把它的边划分成至多 $\\lfloor(n-1)/2\\rfloor$ 个简单圈？",
+          "title": "Hajós 关于欧拉图圈分解的精确上界猜想",
+          "value": "Kim 证明了圈数的线性上界，精确上界仍待确定。奇数阶完全图说明了为什么上界中的常数很重要。"
+        }
+      }
+    }
+  }
 }
